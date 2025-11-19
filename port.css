@@ -1,0 +1,200 @@
+/* --- Variables & Base --- */
+:root{
+  --bg: #ffffff;
+  --text: #0f172a;
+  --muted: #475569;
+  --accent: #0ea5e9;
+  --card: #ffffff;
+  --card-border: #e5e7eb;
+}
+
+*{ box-sizing: border-box; }
+html{ scroll-behavior: smooth; }
+body{
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font-family: system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
+  line-height: 1.55;
+}
+
+/* --- Header (Sticky + Flexbox alignment) --- */
+.site-header{
+  position: sticky;
+  top: 0;
+  background: var(--bg);
+  border-bottom: 1px solid var(--card-border);
+  z-index: 10;
+}
+
+.nav{
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 0.75rem 1rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+}
+
+.brand{
+  font-weight: 700;
+  letter-spacing: .3px;
+  font-size: 1.25rem;
+}
+
+.nav-links{
+  list-style: none;
+  display: flex;
+  gap: 0.5rem;
+  margin: 0.5rem 0 0;
+  padding: 0;
+}
+
+.nav-links a{
+  color: var(--text);
+  text-decoration: none;
+  padding: .5rem .75rem;
+  border-radius: .5rem;
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+/* --- Hover + Focus Styles --- */
+.nav-links a:hover,
+.nav-links a:focus-visible{
+  background: var(--accent);
+  color: #fff;
+}
+
+.btn{
+  display: inline-block;
+  background: var(--accent);
+  color: white;
+  padding: .5rem .9rem;
+  border-radius: .6rem;
+  text-decoration: none;
+  transition: background-color 0.2s ease, transform 0.2s ease;
+}
+
+.btn:hover,
+.btn:focus-visible{
+  background: #0284c7;
+  transform: scale(1.03);
+}
+
+/* --- Hero --- */
+.hero{
+  text-align: center;
+  padding: clamp(2rem, 6vw, 5rem) 1rem 2rem;
+}
+.hero h1{
+  font-size: clamp(1.8rem, 4.5vw, 3rem);
+  margin: 0 0 .5rem;
+}
+.hero p{
+  color: var(--muted);
+  margin: 0;
+}
+
+/* --- Grid area --- */
+.grid-wrap{
+  max-width: 1100px;
+  margin: 2rem auto;
+  padding: 0 1rem;
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 16px;
+}
+
+/* Breakpoints for responsive grid */
+@media (min-width: 600px){
+  .grid-wrap{
+    grid-template-columns: repeat(2, 1fr);
+    gap: 20px;
+  }
+}
+
+@media (min-width: 1000px){
+  .grid-wrap{
+    grid-template-columns: repeat(3, 1fr);
+    gap: 24px;
+  }
+}
+
+/* --- Cards --- */
+.card{
+  background: var(--card);
+  border: 2px solid var(--card-border);
+  border-radius: 12px;
+  padding: 1rem;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+.card:hover{
+  transform: translateY(-4px);
+  box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+}
+.card h2{
+  margin: 0 0 .5rem;
+  font-size: 1.25rem;
+}
+.card p{
+  margin: 0 0 1rem;
+  color: var(--muted);
+}
+
+/* --- Content sections --- */
+.about, .contact{
+  max-width: 900px;
+  margin: 3rem auto;
+  padding: 0 1rem;
+}
+.about h2, .contact h2{
+  margin: 0 0 .5rem;
+}
+.site-footer{
+  text-align: center;
+  padding: 2rem 1rem;
+  color: var(--muted);
+  border-top: 1px solid var(--card-border);
+}
+
+/* --- Dark Theme (prefers-color-scheme) --- */
+@media (prefers-color-scheme: dark){
+  :root{
+    --bg: #0f172a;
+    --text: #f1f5f9;
+    --muted: #94a3b8;
+    --accent: #38bdf8;
+    --card: #1e293b;
+    --card-border: #334155;
+  }
+}
+
+/* --- Print Styles --- */
+@media print{
+  body{
+    color: #000;
+    background: #fff;
+  }
+  .site-header, .site-footer, .btn{
+    display: none;
+  }
+  .card, .hero, .about, .contact{
+    background: none;
+    border: none;
+    color: #000;
+  }
+}
+
+/* --- Orientation (Portrait refinement) --- */
+@media (orientation: portrait){
+  .nav{
+    flex-direction: column;
+    align-items: center;
+  }
+  .nav-links{
+    justify-content: center;
+    margin-top: 0.5rem;
+    gap: 0.5rem;
+  }
+}
